@@ -12,13 +12,37 @@
 
 ## 快速开始
 
-```bash
-pip install -r requirements.txt
+前置：**Python 3.10+**（开发环境 3.13），Node.js 仅构建 Web 前端时需要。
 
+```bash
+git clone https://github.com/caikone/projects.git
+cd projects/Agent/TAgent
+```
+
+**1）装依赖**（装进「你实际运行 `run.py` 的那个解释器」）：
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+**2）写配置**：首次运行会自动生成 `config.ini`，但 `[llm]` 段是占位值，必须改成你自己的：
+
+```ini
+[llm]
+base_url = https://api.deepseek.com     ; 任意 OpenAI 兼容地址，代码自动拼 /chat/completions
+api_key  = sk-你的密钥
+model    = deepseek-chat
+```
+
+也可以先复制模板再改：`copy config.example.ini config.ini`（Windows）／`cp config.example.ini config.ini`（macOS/Linux）。
+
+**3）启动**
+
+```bash
 python run.py                       # 启动 TUI（默认）
 python run.py --ui web              # 启动 Web 界面（浏览器里用）
 python run.py --ui list             # 查看所有已注册界面
-python run.py "当前工作目录是什么？"   # 带首问启动
+python run.py "这条短信是诈骗吗？"     # 带首问启动
 python run.py --config ./my.ini     # 指定配置文件
 ```
 

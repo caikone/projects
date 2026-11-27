@@ -72,7 +72,9 @@ history_limit = 0
 enable_system_prompt = true
 
 ; 自定义系统提示词（可选；多行请用缩进续行）
-; system_prompt = 你是一个可以操作本地文件的智能助手……
+; 默认值已按反诈定位写好：只约束「必须先加载 anti-fraud 技能」，
+; 具体判据与话术都在技能包里，不要在这里重复。
+; system_prompt = 你是「反诈助手」……
 
 ; Skill 根目录（可选）。留空 = 启动目录/.agents/skills
 ; skills_dir =
